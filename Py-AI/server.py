@@ -1,56 +1,80 @@
 import socket
-from goal_manager import goalManager
-from agent import SACAgent
 
 
-server = socket.socket(socket.AF_INET,socket.SOCK_STREAM)
-agent = SACAgent()
-server.bind(("127.0.0.1",5000))
-goal = goalManager()
+class TCPServer:
 
+    def __init__(self):
 
-print("1 - Bind successful")
+        self.server = socket.socket(
+            socket.AF_INET,
+            socket.SOCK_STREAM
+        )
 
-server.listen()
-print("Server listening on port 5000")
+        self.server.setsockopt(
+            socket.SOL_SOCKET,
+            socket.SO_REUSEADDR,
+            1
+        )
 
-client_socket ,client_adress = server.accept()
+        self.server.bind(("127.0.0.1", 5000))
+        self.server.listen()
 
-reader = client_socket.makefile("r",encoding="utf-8")
+        print("Waiting for C++ connection...")
 
-print("Cpp client connected")
+        self.client_socket, self.client_address = self.server.accept()
 
-while True:
+        self.reader = self.client_socket.makefile(
+            "r",
+            encoding="utf-8"
+        )
 
-    data = reader.readline() # Get current status of bones
-    
-    # Split data 
-    splitData = data.split()
-    
-    if not data:
-        break
+        print("C++ client connected")
 
-    
-    # Remove STATE   
-    if splitData[0] == "STATE":    
+    def receiveState(self):
+
+        data = self.reader.readline()
+
+        if not data:
+            return None
+
+        splitData = data.split()
+
+        if not splitData or splitData[0] != "STATE":
+            return None
+
         splitData.pop(0)
 
-    splitData = list(map(float,splitData))
+        values = list(map(float, splitData))
 
-    states=[]
-    for i in range(0,40,4):
-        states.extend(splitData[i+1:i+4])
+        if len(values) != 40:
+            print("Invalid state size:", len(values))
+            return None
 
-    
-    # Send data to nn
-    actions = agent.actionDecide(states)
-    
-    
-    # Get action parameteresfrom nn
-    message = "ACTION " + " ".join(map(str, actions)) + "\n"
-    client_socket.sendall(message.encode("utf-8")) # Send action to aicontroller 
-    
+        states = []
 
-reader.close()
-client_socket.close()
-server.close()
+        for i in range(0, 40, 4):
+            states.extend(values[i + 1:i + 4])
+
+        return states
+
+
+    def sendAction(self, actions):
+
+        if len(actions) != 20:
+            raise ValueError("Action size must be 20")
+
+        message = "ACTION " + " ".join(map(str, actions)) + "\n"
+
+        self.client_socket.sendall(
+            message.encode("utf-8")
+        )
+
+    def close(self):
+
+        self.reader.close()
+        self.client_socket.close()
+        self.server.close()
+
+    def sendReset(self):
+        print("RESETTTTTT")
+        self.client_socket.sendall(b"RESET\n")

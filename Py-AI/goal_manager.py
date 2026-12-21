@@ -20,5 +20,7 @@ class goalManager:
     def isFinished(self):
         return self.currentstage >= len(self.data["stages"]) 
 
+    def reset(self):
+        self.currentstage = 0
 
 

@@ -5,7 +5,7 @@ from torch.distributions import Normal
 
 class Actor(nn.Module):
 
-    def __init__(self,state_dim= 30,action_dim=20):
+    def __init__(self,state_dim= 40,action_dim=20):
         super(Actor,self).__init__()
 
         # Hidden Layers
@@ -44,7 +44,7 @@ class Actor(nn.Module):
 
 
 class Critic(nn.Module):
-    def __init__(self,state_dim=30,action_dim = 20):
+    def __init__(self,state_dim=40,action_dim = 20):
         super(Critic,self).__init__()
         
         self.fc1 = nn.Linear(state_dim + action_dim,256)

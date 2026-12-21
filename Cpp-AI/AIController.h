@@ -27,4 +27,7 @@ public:
     void connectToServer();
     void sendState(const std::string& state);
     bool receiveAction(std::array<float, 20>& actions);
+
+    void resetBody();
 };
+

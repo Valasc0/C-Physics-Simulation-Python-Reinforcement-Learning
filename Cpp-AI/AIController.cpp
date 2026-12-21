@@ -26,7 +26,7 @@ void AIController::executeAction(const std::array<float,20>& actions){
 
 void AIController::executeBoneForce(float forceDir,float forcePower,int boneId){
     float dirScale = 2;
-    float forceScale = 400;
+    float forceScale = 800;
     
     physics.addBoneForce(forceDir * dirScale,forcePower * forceScale,boneId);
 }
@@ -112,11 +112,14 @@ bool AIController::receiveAction(std::array<float, 20>& actions){
 
     stream >> header;
     
+    if(header == "RESET"){
+        resetBody();
+        actions.fill(0.f);
+        return true;
+    }
+
     if(header != "ACTION"){
-        
-        
         return false;
-        
     }
     
     for (float& value : actions)
@@ -126,4 +129,9 @@ bool AIController::receiveAction(std::array<float, 20>& actions){
     }
     
     return true;
+}
+
+void AIController::resetBody()
+{
+    physics.resetBody();
 }

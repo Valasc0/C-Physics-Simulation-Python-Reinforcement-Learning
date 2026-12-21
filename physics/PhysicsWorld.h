@@ -41,6 +41,10 @@ public:
     void getTorsoSockets();
     void updateSocketPositions();
 
+    std::vector<bone> initialBones;
+    std::vector<joint> initialJoints;
+    void resetBody();
+
     void checkCollision(int boneIndex);
     
 
