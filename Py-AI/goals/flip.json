@@ -1,0 +1,41 @@
+{
+    "name": "flip",
+    "stages": [
+        {
+            "name": "body_right",
+            "angles": [1.5, 1.5, 3, 1.5, 1.5, 1.5, 1.5, 1.5, 1.5, 1.5],
+            "tolerance": 0.15,
+            "time_limit": 3.0
+        },
+        {
+            "name": "legs_left",
+            "angles": [3, 3, 3.75, 1.5, 1.5, 1.5, 1.5, 3, 3, 1.5],
+            "tolerance": 0.15,
+            "time_limit": 3.0
+        },
+        {
+            "name": "upside_down",
+            "angles": [4.5, 4.5, 4.5, 4.5, 4.5, 4.5, 4.5, 4.5, 4.5, 1.5],
+            "tolerance": 0.15,
+            "time_limit": 3.0
+        },
+        {
+            "name": "body_left",
+            "angles": [4.5, 4.5, 0, 4.5, 4.5, 4.5, 4.5, 4.5, 4.5, 1.5],
+            "tolerance": 0.15,
+            "time_limit": 3.0
+        },
+        {
+            "name": "legs_right",
+            "angles": [0, 0, 0.75, 4.5, 4.5, 4.5, 4.5, 0, 0, 1.5],
+            "tolerance": 0.15,
+            "time_limit": 3.0
+        },
+        {
+            "name": "standing",
+            "angles": [1.5, 1.5, 1.5, 1.5, 1.5, 1.5, 1.5, 1.5, 1.5, 4.5],
+            "tolerance": 0.15,
+            "time_limit": 3.0
+        }
+    ]
+}

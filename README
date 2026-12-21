@@ -1,0 +1,67 @@
+# AI Motion Lab
+
+## Overview
+
+AI Motion Lab is an experimental physics-based ragdoll simulation controlled by a Reinforcement Learning agent.
+
+The project combines a C++ physics simulation with a Python-based AI system. The goal is to train an AI agent to control a ragdoll and learn complex movements through interaction with the physics environment.
+
+## Features
+
+- 2D ragdoll physics simulation
+- Real-time physics visualization using SFML
+- Python-based AI controller
+- C++ and Python communication through TCP sockets
+- Soft Actor-Critic (SAC) reinforcement learning architecture
+- JSON-based goal and movement management
+
+## Architecture
+
+The project uses a client-server architecture.
+
+- **C++:** Handles physics simulation, ragdoll movement, and rendering.
+- **Python:** Handles AI inference, reinforcement learning, and training.
+- **TCP Socket:** Transfers simulation states from C++ to Python and actions from Python to C++.
+- **Goal Manager:** Manages movement objectives and their stages.
+
+## Technologies
+
+- C++
+- Python
+- SFML
+- PyTorch
+- NumPy
+- TCP Sockets
+- JSON
+
+## Project Structure
+
+```text
+AI-Motion-Lab/
+├── graphics/
+├── physics/
+├── Py-AI/
+│   ├── goals/
+│   ├── agent.py
+│   ├── model.py
+│   ├── server.py
+│   └── train.py
+├── main.cpp
+└── .gitignore
+```
+
+## Installation
+
+Installation instructions will be added as the project setup is finalized.
+
+## Usage
+
+Run the C++ simulation and Python server to establish communication between the physics environment and the AI controller.
+
+Detailed execution instructions are under development.
+
+## Training
+
+The project uses the Soft Actor-Critic (SAC) algorithm.
+
+The training pipeline, reward system, experience replay, and model checkpoint
