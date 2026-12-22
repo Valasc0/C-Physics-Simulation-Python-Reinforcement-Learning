@@ -1,41 +1,222 @@
+
 {
     "name": "flip",
     "stages": [
         {
-            "name": "body_right",
-            "angles": [1.5, 1.5, 3.0, 1.5, 1.5, 1.5, 1.5, 1.5, 1.5, 4.5],
-            "tolerance": 0.25,
-            "time_limit": 3.0
+            "name": "prepare",
+            "angles": [1.5, 1.5, 1.5, 1.5, 1.5, 1.5, 1.5, 1.5, 1.5, 4.5],
+            "tolerance": 0.35,
+            "time_limit": 5.0
         },
         {
-            "name": "legs_left",
-            "angles": [3.0, 3.0, 3.75, 1.5, 1.5, 1.5, 1.5, 3.0, 3.0, 4.5],
-            "tolerance": 0.25,
-            "time_limit": 3.0
+            "name": "prepare_legs",
+            "angles": [1.65, 1.65, 1.5, 1.5, 1.5, 1.5, 1.5, 1.65, 1.65, 4.5],
+            "tolerance": 0.35,
+            "time_limit": 4.0
         },
         {
-            "name": "upside_down",
+            "name": "prepare_arms",
+            "angles": [1.65, 1.65, 1.5, 1.8, 1.8, 1.8, 1.8, 1.65, 1.65, 4.5],
+            "tolerance": 0.35,
+            "time_limit": 4.0
+        },
+        {
+            "name": "lean_right_1",
+            "angles": [1.8, 1.8, 1.8, 1.8, 1.8, 1.8, 1.8, 1.8, 1.8, 4.5],
+            "tolerance": 0.35,
+            "time_limit": 4.0
+        },
+        {
+            "name": "lean_right_2",
+            "angles": [2.0, 2.0, 2.0, 1.8, 1.8, 1.8, 1.8, 2.0, 2.0, 4.5],
+            "tolerance": 0.35,
+            "time_limit": 4.0
+        },
+        {
+            "name": "lean_right_3",
+            "angles": [2.2, 2.2, 2.2, 2.0, 2.0, 2.0, 2.0, 2.2, 2.2, 4.5],
+            "tolerance": 0.35,
+            "time_limit": 4.0
+        },
+        {
+            "name": "body_rotation_1",
+            "angles": [2.4, 2.4, 2.4, 2.2, 2.2, 2.2, 2.2, 2.4, 2.4, 4.5],
+            "tolerance": 0.35,
+            "time_limit": 4.0
+        },
+        {
+            "name": "body_rotation_2",
+            "angles": [2.6, 2.6, 2.7, 2.4, 2.4, 2.4, 2.4, 2.6, 2.6, 4.5],
+            "tolerance": 0.35,
+            "time_limit": 4.0
+        },
+        {
+            "name": "body_rotation_3",
+            "angles": [2.8, 2.8, 3.0, 2.6, 2.6, 2.6, 2.6, 2.8, 2.8, 4.5],
+            "tolerance": 0.35,
+            "time_limit": 4.0
+        },
+        {
+            "name": "legs_follow_1",
+            "angles": [3.0, 3.0, 3.2, 2.8, 2.8, 2.8, 2.8, 3.0, 3.0, 4.5],
+            "tolerance": 0.35,
+            "time_limit": 4.0
+        },
+        {
+            "name": "legs_follow_2",
+            "angles": [3.2, 3.2, 3.4, 3.0, 3.0, 3.0, 3.0, 3.2, 3.2, 4.5],
+            "tolerance": 0.35,
+            "time_limit": 4.0
+        },
+        {
+            "name": "legs_follow_3",
+            "angles": [3.4, 3.4, 3.6, 3.2, 3.2, 3.2, 3.2, 3.4, 3.4, 4.5],
+            "tolerance": 0.35,
+            "time_limit": 4.0
+        },
+        {
+            "name": "mid_rotation_1",
+            "angles": [3.6, 3.6, 3.8, 3.4, 3.4, 3.4, 3.4, 3.6, 3.6, 4.5],
+            "tolerance": 0.35,
+            "time_limit": 4.0
+        },
+        {
+            "name": "mid_rotation_2",
+            "angles": [3.8, 3.8, 4.0, 3.6, 3.6, 3.6, 3.6, 3.8, 3.8, 4.5],
+            "tolerance": 0.35,
+            "time_limit": 4.0
+        },
+        {
+            "name": "mid_rotation_3",
+            "angles": [4.0, 4.0, 4.2, 3.8, 3.8, 3.8, 3.8, 4.0, 4.0, 4.5],
+            "tolerance": 0.35,
+            "time_limit": 4.0
+        },
+        {
+            "name": "upside_down_approach",
+            "angles": [4.2, 4.2, 4.3, 4.0, 4.0, 4.0, 4.0, 4.2, 4.2, 4.5],
+            "tolerance": 0.35,
+            "time_limit": 4.0
+        },
+        {
+            "name": "upside_down_1",
+            "angles": [4.35, 4.35, 4.4, 4.2, 4.2, 4.2, 4.2, 4.35, 4.35, 4.5],
+            "tolerance": 0.35,
+            "time_limit": 4.0
+        },
+        {
+            "name": "upside_down_2",
             "angles": [4.5, 4.5, 4.5, 4.5, 4.5, 4.5, 4.5, 4.5, 4.5, 4.5],
-            "tolerance": 0.25,
-            "time_limit": 3.0
+            "tolerance": 0.4,
+            "time_limit": 5.0
         },
         {
-            "name": "body_left",
-            "angles": [4.5, 4.5, 6.0, 4.5, 4.5, 4.5, 4.5, 4.5, 4.5, 4.5],
-            "tolerance": 0.25,
-            "time_limit": 3.0
+            "name": "upside_down_3",
+            "angles": [4.65, 4.65, 4.6, 4.5, 4.5, 4.5, 4.5, 4.65, 4.65, 4.5],
+            "tolerance": 0.35,
+            "time_limit": 4.0
         },
         {
-            "name": "legs_right",
-            "angles": [6.0, 6.0, 6.75, 4.5, 4.5, 4.5, 4.5, 6.0, 6.0, 4.5],
-            "tolerance": 0.25,
-            "time_limit": 3.0
+            "name": "left_rotation_1",
+            "angles": [4.8, 4.8, 4.8, 4.65, 4.65, 4.65, 4.65, 4.8, 4.8, 4.5],
+            "tolerance": 0.35,
+            "time_limit": 4.0
+        },
+        {
+            "name": "left_rotation_2",
+            "angles": [5.0, 5.0, 5.0, 4.8, 4.8, 4.8, 4.8, 5.0, 5.0, 4.5],
+            "tolerance": 0.35,
+            "time_limit": 4.0
+        },
+        {
+            "name": "left_rotation_3",
+            "angles": [5.2, 5.2, 5.2, 5.0, 5.0, 5.0, 5.0, 5.2, 5.2, 4.5],
+            "tolerance": 0.35,
+            "time_limit": 4.0
+        },
+        {
+            "name": "legs_return_1",
+            "angles": [5.4, 5.4, 5.4, 5.2, 5.2, 5.2, 5.2, 5.4, 5.4, 4.5],
+            "tolerance": 0.35,
+            "time_limit": 4.0
+        },
+        {
+            "name": "legs_return_2",
+            "angles": [5.6, 5.6, 5.6, 5.4, 5.4, 5.4, 5.4, 5.6, 5.6, 4.5],
+            "tolerance": 0.35,
+            "time_limit": 4.0
+        },
+        {
+            "name": "legs_return_3",
+            "angles": [5.8, 5.8, 5.8, 5.6, 5.6, 5.6, 5.6, 5.8, 5.8, 4.5],
+            "tolerance": 0.35,
+            "time_limit": 4.0
+        },
+        {
+            "name": "body_return_1",
+            "angles": [6.0, 6.0, 6.0, 5.8, 5.8, 5.8, 5.8, 6.0, 6.0, 4.5],
+            "tolerance": 0.35,
+            "time_limit": 4.0
+        },
+        {
+            "name": "body_return_2",
+            "angles": [6.1, 6.1, 6.1, 6.0, 6.0, 6.0, 6.0, 6.1, 6.1, 4.5],
+            "tolerance": 0.35,
+            "time_limit": 4.0
+        },
+        {
+            "name": "body_return_3",
+            "angles": [6.2, 6.2, 6.2, 6.1, 6.1, 6.1, 6.1, 6.2, 6.2, 4.5],
+            "tolerance": 0.35,
+            "time_limit": 4.0
+        },
+        {
+            "name": "landing_prepare",
+            "angles": [6.15, 6.15, 6.0, 6.0, 6.0, 6.0, 6.0, 6.15, 6.15, 4.5],
+            "tolerance": 0.35,
+            "time_limit": 5.0
+        },
+        {
+            "name": "landing_legs",
+            "angles": [6.0, 6.0, 5.8, 5.8, 5.8, 5.8, 5.8, 6.0, 6.0, 4.5],
+            "tolerance": 0.35,
+            "time_limit": 5.0
+        },
+        {
+            "name": "landing_arms",
+            "angles": [6.0, 6.0, 5.8, 5.5, 5.5, 5.5, 5.5, 6.0, 6.0, 4.5],
+            "tolerance": 0.35,
+            "time_limit": 5.0
+        },
+        {
+            "name": "landing_body",
+            "angles": [5.8, 5.8, 5.8, 5.5, 5.5, 5.5, 5.5, 5.8, 5.8, 4.5],
+            "tolerance": 0.35,
+            "time_limit": 5.0
+        },
+        {
+            "name": "stabilize_1",
+            "angles": [5.5, 5.5, 5.5, 5.0, 5.0, 5.0, 5.0, 5.5, 5.5, 4.5],
+            "tolerance": 0.4,
+            "time_limit": 5.0
+        },
+        {
+            "name": "stabilize_2",
+            "angles": [4.5, 4.5, 4.5, 4.0, 4.0, 4.0, 4.0, 4.5, 4.5, 4.5],
+            "tolerance": 0.4,
+            "time_limit": 5.0
+        },
+        {
+            "name": "stabilize_3",
+            "angles": [3.0, 3.0, 3.0, 3.0, 3.0, 3.0, 3.0, 3.0, 3.0, 4.5],
+            "tolerance": 0.4,
+            "time_limit": 5.0
         },
         {
             "name": "standing",
             "angles": [1.5, 1.5, 1.5, 1.5, 1.5, 1.5, 1.5, 1.5, 1.5, 4.5],
-            "tolerance": 0.25,
-            "time_limit": 3.0
+            "tolerance": 0.4,
+            "time_limit": 8.0
         }
     ]
 }

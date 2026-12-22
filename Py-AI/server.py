@@ -78,3 +78,4 @@ class TCPServer:
     def sendReset(self):
         print("RESETTTTTT")
         self.client_socket.sendall(b"RESET\n")
+
